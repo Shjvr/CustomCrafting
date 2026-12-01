@@ -13,6 +13,9 @@ import org.bukkit.Bukkit
 import org.bukkit.plugin.java.JavaPlugin
 import java.io.File
 import kotlin.reflect.full.findAnnotations
+import com.wolfyscript.customcrafting.core.commands.CCCommands 
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents 
+import net.minecraft.server.MinecraftServer
 
 class PaperLoaderPlugin : JavaPlugin() {
 
