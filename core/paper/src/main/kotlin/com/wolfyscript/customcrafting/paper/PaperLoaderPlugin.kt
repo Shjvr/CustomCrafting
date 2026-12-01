@@ -35,17 +35,15 @@ class PaperLoaderPlugin : JavaPlugin() {
         }
     }
 
-    override fun onLoad() {
+        override fun onLoad() {
         customCrafting.configurationManager.load()
-
         customCrafting.initServer(Bukkit.getServer())
-    }
 
-    private inline fun <reified T : Module<*, *>> loadModule(): T? {
-        return T::class.findAnnotations(ModuleImpl::class).firstOrNull()?.let {
-            ScafallLoader.loadObject<T>(this.classLoader, it.implType.java.name)
+        this.lifecycleManager.registerEventHandler(LifecycleEvents.COMMANDS) {
+            CCCommands.registerCommands(MinecraftServer.getServer().commands.dispatcher)
         }
     }
+
 
     override fun onEnable() {
         customCrafting.server?.onLoad()
