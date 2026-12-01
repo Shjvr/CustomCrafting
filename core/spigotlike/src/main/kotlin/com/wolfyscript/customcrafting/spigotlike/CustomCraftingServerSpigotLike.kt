@@ -23,19 +23,16 @@ class CustomCraftingServerSpigotLike(val customCrafting: CustomCrafting, val plu
         resourceManager.resourceLoader.registerListener(recipeManager)
     }
 
-    override fun onLoad() {
+        override fun onLoad() {
         ScafallProvider.get().dependencyManager.onAllDependenciesInitialized {
             resourceManager.loadResources()
             registerPlaceholderRecipes(recipeManager.recipes())
             registerDisplayRecipes(recipeManager.recipes())
         }
 
-        ScafallProvider.get().server?.minecraftServer?.commands?.dispatcher?.let {
-            CCCommands.registerCommands(it)
-        }
-
         Bukkit.getPluginManager().registerCommonRecipeListeners(plugin, customCrafting)
     }
+
 
     override fun onUnload() {
 
